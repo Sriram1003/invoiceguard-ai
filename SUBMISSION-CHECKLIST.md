@@ -7,7 +7,7 @@ Do not submit until the evidence and links below are verified.
 - [x] Questions note explicitly distinguishes unanswered questions and assumptions.
 - [x] AI coding assistance disclosed.
 - [x] Six additional varied fictional invoice layouts with expected values, including two scans and an incorrect total.
-- [ ] Select permitted AI runtime and execute `backend/verify_ai.py` without mocks.
+- [ ] Verify AI extraction with a permitted runtime. User declined a local model download; no cloud inference authorized. The brief does not mandate a local model, but runtime AI verification remains outstanding.
 - [ ] Inspect extracted fields against all six original PDFs and document failures, not just successes.
 - [ ] Test an independently authored public sample; link its source and state limitations.
 - [ ] Record an actual 3–5 minute app demonstration showing clean invoice, scan, mismatch and duplicate.
