@@ -1,0 +1,205 @@
+[
+  {
+    "file": "01-clean.pdf",
+    "http_status": 200,
+    "result": {
+      "status": "checks_passed",
+      "invoice": {
+        "vendor": "Acme Supplies",
+        "invoice_number": "INV-001",
+        "invoice_date": "2026-12-01",
+        "due_date": null,
+        "currency": "GBP",
+        "items": [
+          {
+            "description": "Paper",
+            "quantity": "2",
+            "unit_price": "10.05",
+            "amount": "20.10"
+          }
+        ],
+        "subtotal": "20.10",
+        "tax": "4.02",
+        "total": "24.12"
+      },
+      "issues": [],
+      "warnings": [],
+      "duplicate_ids": [],
+      "extraction_mode": "demo",
+      "source_text": "Vendor: Acme Supplies\nInvoice: INV-001\nDate: 2026-12-01\nCurrency: GBP\nItem: Paper | 2 | 10.05 | 20.10\nSubtotal: 20.10\nTax: 4.02\nTotal: 24.12\n",
+      "notice": "Checks are not payment authorization. Verify every extracted field against the source.",
+      "id": 1
+    }
+  },
+  {
+    "file": "02-wrong-total.pdf",
+    "http_status": 200,
+    "result": {
+      "status": "needs_review",
+      "invoice": {
+        "vendor": "Acme Supplies",
+        "invoice_number": "INV-002",
+        "invoice_date": "2026-12-01",
+        "due_date": null,
+        "currency": "GBP",
+        "items": [
+          {
+            "description": "Paper",
+            "quantity": "2",
+            "unit_price": "10.05",
+            "amount": "20.10"
+          }
+        ],
+        "subtotal": "20.10",
+        "tax": "4.02",
+        "total": "240.12"
+      },
+      "issues": [
+        "Subtotal + tax does not equal total."
+      ],
+      "warnings": [],
+      "duplicate_ids": [],
+      "extraction_mode": "demo",
+      "source_text": "Vendor: Acme Supplies\nInvoice: INV-002\nDate: 2026-12-01\nCurrency: GBP\nItem: Paper | 2 | 10.05 | 20.10\nSubtotal: 20.10\nTax: 4.02\nTotal: 240.12\n",
+      "notice": "Checks are not payment authorization. Verify every extracted field against the source.",
+      "id": 2
+    }
+  },
+  {
+    "file": "03-missing-vendor.pdf",
+    "http_status": 200,
+    "result": {
+      "status": "needs_review",
+      "invoice": null,
+      "issues": [],
+      "warnings": [
+        "Structured extraction failed or fields are missing; manual review required."
+      ],
+      "duplicate_ids": [],
+      "extraction_mode": "demo",
+      "source_text": "Invoice: INV-003\nDate: 2026-12-01\nCurrency: GBP\nItem: Paper | 2 | 10.05 | 20.10\nSubtotal: 20.10\nTax: 4.02\nTotal: 24.12\n",
+      "notice": "Checks are not payment authorization. Verify every extracted field against the source.",
+      "id": 3
+    }
+  },
+  {
+    "file": "04-messy-spacing.pdf",
+    "http_status": 200,
+    "result": {
+      "status": "checks_passed",
+      "invoice": {
+        "vendor": "Acme Supplies",
+        "invoice_number": "INV-004",
+        "invoice_date": "2026-12-01",
+        "due_date": null,
+        "currency": "GBP",
+        "items": [
+          {
+            "description": "Paper",
+            "quantity": "2",
+            "unit_price": "10.05",
+            "amount": "20.10"
+          }
+        ],
+        "subtotal": "20.10",
+        "tax": "4.02",
+        "total": "24.12"
+      },
+      "issues": [],
+      "warnings": [],
+      "duplicate_ids": [],
+      "extraction_mode": "demo",
+      "source_text": "Vendor  :    Acme Supplies\nInvoice  :    INV-004\nDate  :    2026-12-01\nCurrency  :    GBP\nItem  :    Paper | 2 | 10.05 | 20.10\nSubtotal  :    20.10\nTax  :    4.02\nTotal  :    24.12\n",
+      "notice": "Checks are not payment authorization. Verify every extracted field against the source.",
+      "id": 4
+    }
+  },
+  {
+    "file": "05-wrong-line.pdf",
+    "http_status": 200,
+    "result": {
+      "status": "needs_review",
+      "invoice": {
+        "vendor": "Acme Supplies",
+        "invoice_number": "INV-005",
+        "invoice_date": "2026-12-01",
+        "due_date": null,
+        "currency": "GBP",
+        "items": [
+          {
+            "description": "Paper",
+            "quantity": "3",
+            "unit_price": "10.05",
+            "amount": "20.10"
+          }
+        ],
+        "subtotal": "20.10",
+        "tax": "4.02",
+        "total": "24.12"
+      },
+      "issues": [
+        "Line 1: quantity \u00d7 unit price differs from amount."
+      ],
+      "warnings": [],
+      "duplicate_ids": [],
+      "extraction_mode": "demo",
+      "source_text": "Vendor: Acme Supplies\nInvoice: INV-005\nDate: 2026-12-01\nCurrency: GBP\nItem: Paper | 3 | 10.05 | 20.10\nSubtotal: 20.10\nTax: 4.02\nTotal: 24.12\n",
+      "notice": "Checks are not payment authorization. Verify every extracted field against the source.",
+      "id": 5
+    }
+  },
+  {
+    "file": "06-scanned.pdf",
+    "http_status": 200,
+    "result": {
+      "status": "needs_review",
+      "invoice": null,
+      "issues": [],
+      "warnings": [
+        "Page 1: OCR unavailable or failed; manual entry required.",
+        "Structured extraction failed or fields are missing; manual review required."
+      ],
+      "duplicate_ids": [],
+      "extraction_mode": "demo",
+      "source_text": "",
+      "notice": "Checks are not payment authorization. Verify every extracted field against the source.",
+      "id": 6
+    }
+  },
+  {
+    "file": "07-business-duplicate.pdf",
+    "http_status": 200,
+    "result": {
+      "status": "needs_review",
+      "invoice": {
+        "vendor": "ACME   SUPPLIES",
+        "invoice_number": "INV-001",
+        "invoice_date": "2026-12-01",
+        "due_date": null,
+        "currency": "GBP",
+        "items": [
+          {
+            "description": "Paper",
+            "quantity": "2",
+            "unit_price": "10.05",
+            "amount": "20.10"
+          }
+        ],
+        "subtotal": "20.10",
+        "tax": "4.02",
+        "total": "24.12"
+      },
+      "issues": [
+        "Possible duplicate of upload(s): 1"
+      ],
+      "warnings": [],
+      "duplicate_ids": [
+        1
+      ],
+      "extraction_mode": "demo",
+      "source_text": "Vendor: ACME   SUPPLIES\nInvoice: INV-001\nDate: 2026-12-01\nCurrency: GBP\nItem: Paper | 2 | 10.05 | 20.10\nSubtotal: 20.10\nTax: 4.02\nTotal: 24.12\n",
+      "notice": "Checks are not payment authorization. Verify every extracted field against the source.",
+      "id": 7
+    }
+  }
+]

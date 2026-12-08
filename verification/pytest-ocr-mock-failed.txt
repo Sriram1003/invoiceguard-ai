@@ -1,0 +1,25 @@
+............F                                                            [100%]
+================================== FAILURES ===================================
+___________________ test_ocr_success_branch_is_still_review ___________________
+
+client = <starlette.testclient.TestClient object at 0x000001F79585FAD0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000001F79585CEC0>
+
+    def test_ocr_success_branch_is_still_review(client,monkeypatch):
+        text_doc=fitz.open(stream=pdf(BASE),filetype='pdf')
+        monkeypatch.setattr(fitz.Page,'get_textpage_ocr',lambda *a,**kw:text_doc[0].get_textpage())
+        result=send(client,pdf(BASE,scanned=True)).json()
+>       assert result['invoice']['total']=='24.12'
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+tests\test_flow.py:133: TypeError
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Rams ASUS\Documents\Codex\2026-12-08\referenced-chatgpt-conversation-this-is-an\outputs\invoiceguard-ai\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/test_flow.py::test_ocr_success_branch_is_still_review - TypeErro...
+1 failed, 12 passed, 1 warning in 1.23s

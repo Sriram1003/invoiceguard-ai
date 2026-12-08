@@ -1,0 +1,134 @@
+[
+  {
+    "file": "01-office-supplies.pdf",
+    "vendor": "Northfield Office Supplies",
+    "invoice_number": "NFS-1042",
+    "invoice_date": "2026-12-01",
+    "due_date": "2026-12-31",
+    "currency": "GBP",
+    "items": [
+      {
+        "description": "Printer paper boxes",
+        "quantity": "4",
+        "unit_price": "12.50",
+        "amount": "50.00"
+      },
+      {
+        "description": "Blue pens packs",
+        "quantity": "3",
+        "unit_price": "4.00",
+        "amount": "12.00"
+      }
+    ],
+    "subtotal": "62.00",
+    "tax": "12.40",
+    "total": "74.40"
+  },
+  {
+    "file": "02-maintenance.pdf",
+    "vendor": "Harbour Maintenance Ltd",
+    "invoice_number": "HM-308",
+    "invoice_date": "2026-11-28",
+    "due_date": "2026-12-28",
+    "currency": "GBP",
+    "items": [
+      {
+        "description": "Site inspection hours",
+        "quantity": "2",
+        "unit_price": "45.00",
+        "amount": "90.00"
+      },
+      {
+        "description": "Replacement filter",
+        "quantity": "1",
+        "unit_price": "30.00",
+        "amount": "30.00"
+      }
+    ],
+    "subtotal": "120.00",
+    "tax": "24.00",
+    "total": "144.00"
+  },
+  {
+    "file": "03-it-services.pdf",
+    "vendor": "Cedar IT Services",
+    "invoice_number": "CIT-901",
+    "invoice_date": "2026-12-02",
+    "due_date": "2026-12-16",
+    "currency": "USD",
+    "items": [
+      {
+        "description": "Network support hours",
+        "quantity": "3",
+        "unit_price": "60.00",
+        "amount": "180.00"
+      }
+    ],
+    "subtotal": "180.00",
+    "tax": "0.00",
+    "total": "180.00"
+  },
+  {
+    "file": "04-scanned-catering.pdf",
+    "vendor": "Meadow Catering",
+    "invoice_number": "MC-220",
+    "invoice_date": "2026-12-03",
+    "due_date": "2026-12-17",
+    "currency": "GBP",
+    "items": [
+      {
+        "description": "Lunch portions",
+        "quantity": "20",
+        "unit_price": "8.50",
+        "amount": "170.00"
+      },
+      {
+        "description": "Delivery",
+        "quantity": "1",
+        "unit_price": "15.00",
+        "amount": "15.00"
+      }
+    ],
+    "subtotal": "185.00",
+    "tax": "37.00",
+    "total": "222.00"
+  },
+  {
+    "file": "05-wrong-total.pdf",
+    "vendor": "Oak Safety Equipment",
+    "invoice_number": "OSE-77",
+    "invoice_date": "2026-12-04",
+    "due_date": "2027-01-03",
+    "currency": "EUR",
+    "items": [
+      {
+        "description": "Safety vests",
+        "quantity": "10",
+        "unit_price": "7.20",
+        "amount": "72.00"
+      }
+    ],
+    "subtotal": "72.00",
+    "tax": "14.40",
+    "total": "864.00"
+  },
+  {
+    "file": "06-faint-scan.pdf",
+    "vendor": "Willow Cleaning",
+    "invoice_number": "WC-66",
+    "invoice_date": "2026-12-05",
+    "due_date": "2026-12-19",
+    "currency": "GBP",
+    "items": [
+      {
+        "description": "Cleaning visits",
+        "quantity": "2",
+        "unit_price": "85.00",
+        "amount": "170.00"
+      }
+    ],
+    "subtotal": "170.00",
+    "tax": "34.00",
+    "total": "204.00"
+  }
+]

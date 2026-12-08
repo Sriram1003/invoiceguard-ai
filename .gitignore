@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.db
+.env
+node_modules/
+dist/
+work/
+**/tessdata/*.traineddata
+models/
+runtime/
+*.mp4
+*.webm

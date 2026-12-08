@@ -1,0 +1,160 @@
+EEEEEEEEEE                                                               [100%]
+=================================== ERRORS ====================================
+______________ ERROR at setup of test_clean_and_exact_duplicate _______________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+____________ ERROR at setup of test_reformatted_business_duplicate ____________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+_____________________ ERROR at setup of test_wrong_total ______________________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+______________________ ERROR at setup of test_wrong_line ______________________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+____________________ ERROR at setup of test_missing_vendor ____________________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+____________________ ERROR at setup of test_messy_spacing _____________________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+________ ERROR at setup of test_scan_fails_closed_when_ocr_unavailable ________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+____________ ERROR at setup of test_reject_non_pdf_and_corrupt_pdf ____________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+______________ ERROR at setup of test_non_finite_amount_rejected ______________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+________ ERROR at setup of test_ai_missing_configuration_fails_closed _________
+
+self = WindowsPath('C:/Users/Rams ASUS/Documents/Codex/2026-12-08/referenced-chatgpt-conversation-this-is-an/outputs/invoiceguard-ai/work/pytest-run1')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] The system cannot find the path specified: 'C:\\Users\\Rams ASUS\\Documents\\Codex\\2026-12-08\\referenced-chatgpt-conversation-this-is-an\\outputs\\invoiceguard-ai\\work\\pytest-run1'
+
+C:\Users\Rams ASUS\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\pathlib.py:1311: FileNotFoundError
+============================== warnings summary ===============================
+..\.venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Rams ASUS\Documents\Codex\2026-12-08\referenced-chatgpt-conversation-this-is-an\outputs\invoiceguard-ai\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+ERROR tests/test_flow.py::test_clean_and_exact_duplicate - FileNotFoundError:...
+ERROR tests/test_flow.py::test_reformatted_business_duplicate - FileNotFoundE...
+ERROR tests/test_flow.py::test_wrong_total - FileNotFoundError: [WinError 3] ...
+ERROR tests/test_flow.py::test_wrong_line - FileNotFoundError: [WinError 3] T...
+ERROR tests/test_flow.py::test_missing_vendor - FileNotFoundError: [WinError ...
+ERROR tests/test_flow.py::test_messy_spacing - FileNotFoundError: [WinError 3...
+ERROR tests/test_flow.py::test_scan_fails_closed_when_ocr_unavailable - FileN...
+ERROR tests/test_flow.py::test_reject_non_pdf_and_corrupt_pdf - FileNotFoundE...
+ERROR tests/test_flow.py::test_non_finite_amount_rejected - FileNotFoundError...
+ERROR tests/test_flow.py::test_ai_missing_configuration_fails_closed - FileNo...
+1 warning, 10 errors in 0.94s
