@@ -1,9 +1,3 @@
-# The Invoice That Almost Got Paid — InvoiceGuard AI
-
-Phase 1 plus user-requested local OCR improvement for the SmartDocs Associate Developer challenge. Author: Sriram (confirm submission name). Deadline supplied: Friday, 11 December 2026. Expected overall effort: 4–6 hours; no claim that this checkpoint completes the challenge.
-
-**Public prototype status:** OCR and deterministic checks run locally; 17 tests pass. Runtime AI extraction is implemented as a configurable adapter but has not been verified with a real model. No local language model is required by the brief, and none has been downloaded. The default is a limited demo parser. A demo recording and real-model verification remain outstanding, so this repository is not represented as a completed submission.
-
 ## The problem, in my words
 A council clerk needs structured invoice data and clear reasons to pause before payment. This local prototype uploads a PDF, extracts text, produces validated fields, checks arithmetic and previous uploads, and displays review reasons. It never authorizes payment.
 
