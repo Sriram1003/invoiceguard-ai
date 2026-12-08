@@ -1,76 +1,73 @@
-# The Invoice That Almost Got Paid — InvoiceGuard AI
-
-Phase 1 plus user-requested local OCR improvement for the SmartDocs Associate Developer challenge. Author: Sriram (confirm submission name). Deadline supplied: Friday, 11 December 2026. Expected overall effort: 4–6 hours; no claim that this checkpoint completes the challenge.
-
-**Public prototype status:** OCR and deterministic checks run locally; 17 tests pass. Runtime AI extraction is implemented as a configurable adapter but has not been verified with a real model. No local language model is required by the brief, and none has been downloaded. The default is a limited demo parser. A demo recording and real-model verification remain outstanding, so this repository is not represented as a completed submission.
-
 ## The problem, in my words
-A council clerk needs structured invoice data and clear reasons to pause before payment. This local prototype uploads a PDF, extracts text, produces validated fields, checks arithmetic and previous uploads, and displays review reasons. It never authorizes payment.
 
-## Questions I asked (and the answers), and questions I'd still ask
-No questions have been sent and no customer answers received. See [QUESTIONS.md](QUESTIONS.md) for proposed questions and provisional assumptions. The attached challenge screenshots were inspected; no customer invoices were supplied.
+The council already has a payment system. The problem happens before an invoice gets there: staff have to read documents, retype details and spot mistakes while handling a large volume of work. A duplicate or incorrect amount can slip through that process.
+
+InvoiceGuard focuses on that review step. It puts the extracted details in front of the clerk and explains anything that needs attention. Passing the checks does not authorize payment; the clerk still needs to compare the result with the original invoice.
+
+## Questions I'd ask the council
+
+Before relying on this in day-to-day work, I'd want to understand how the previous duplicate payment happened, which invoice fields are mandatory, and whether the tool can check against payment history. I'd also ask for representative invoices, the applicable tax and rounding rules, and permission requirements for processing documents with an AI service.
+
+These questions have not been sent, and no customer answers have been received. The [questions and assumptions note](QUESTIONS.md) records each question, why it matters and the assumption used in the meantime.
 
 ## Assumptions I made
-English PDFs, up to 10 MB / 20 pages; positive invoices; two-decimal currencies GBP, EUR, USD, INR; line rounding is half-up. Discounts, credit notes, complex tax and exchange rates are outside phase 1. Duplicate candidates are identical bytes or normalized vendor plus invoice number. A matching upload is a warning, not proof of a payment. Human source verification remains mandatory.
 
-## What I built and how to run it
-Requires Python 3.11+ and Node 22+. Run from this repository in PowerShell:
+For this version, invoices are English-language PDFs with positive amounts. The rounding policy covers GBP, EUR, USD and INR, with line amounts rounded to two decimal places using half-up rounding. Credit notes, discounts and more complex tax arrangements need further work.
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r backend/requirements.lock.txt
-cd frontend
-npm ci
-cd ..\backend
-..\.venv\Scripts\python.exe setup_ocr.py
-..\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
-```
+The tool only knows about documents uploaded to its own local database. An identical file, or a matching supplier name and invoice number, is treated as a possible duplicate. That does not prove that either invoice has been paid.
 
-In a second terminal, from the repository:
+When information is missing or extraction fails, the document needs review. The tool should not fill in a plausible value just to produce a complete-looking result.
 
-```powershell
-cd frontend
-npm run dev
-```
+## The solution and approach
 
-Open http://127.0.0.1:5173. Vite forwards `/api` to FastAPI on port 8000. Development servers bind to loopback. The UI is not production hosting. Upload `samples/01-clean.pdf`, then upload it again to see a duplicate warning.
+The workflow starts with a PDF upload. InvoiceGuard reads any text already in the document and uses local OCR when a page appears to be scanned. It then tries to turn that text into invoice fields that the clerk can inspect.
 
-If `python` is only a broken Windows Store alias, use the full path to an installed Python executable for the first command. The verification here used Codex's bundled Python, documented in the verification log.
+The checks are kept separate from extraction. They compare each line's quantity and unit price with its amount, add up the lines, compare subtotal plus tax with the total, and look for earlier matching uploads. Correctly reading an invoice does not mean the invoice itself is correct. A wrong printed total should be flagged, not silently repaired.
 
-### Files and design
-- `backend/app/main.py`: upload endpoint, deterministic Decimal rules and transaction-protected SQLite duplicate lookup/insert. The database is created in the backend working directory unless `INVOICE_DB` is set.
-- `backend/app/extraction.py`: PyMuPDF text extraction, page-level OCR fallback, demo parser and configurable structured AI adapter.
-- `backend/app/models.py`: strict field shape, dates and finite Decimal validation.
-- `frontend/src/main.tsx`: React/TypeScript upload and results screen, including source text and issues.
-- `backend/tests/test_flow.py`: API integration and failure tests with isolated temporary databases.
-- `backend/make_samples.py`: reproducible, synthetic examples. Never represented as real customer invoices.
+The result screen shows the extracted fields alongside specific warnings. The clerk can open the original PDF from the same screen and compare it with the result. OCR output always carries a review warning because misread characters can change an amount or an invoice number.
 
-The default `EXTRACTION_MODE=demo` is a deliberately narrow label-based parser, **not AI extraction**. Supported sample lines use `Vendor:`, `Invoice:`, ISO `Date:`, `Currency:`, `Item: description | quantity | unit_price | amount`, `Subtotal:`, `Tax:`, `Total:`. Unknown layouts fail closed for human review. Missing due dates stay null.
+A payment receipt also came up during testing. The tool can recognize that particular layout and show its payment details, but it does not treat the receipt as a supplier invoice. Missing invoice fields remain missing.
 
-### Optional AI configuration — not enabled or live-tested
-After explicit user approval of the selected service and data handling, configure `EXTRACTION_MODE=ai`, `AI_BASE_URL` (OpenAI-compatible base URL ending in `/v1`), `AI_MODEL`, and optionally `AI_API_KEY` in the backend process environment. No provider, account, key or paid service is assumed. No `.env` loader is included. The adapter sends extracted text, requests JSON schema output, then validates it locally. Provider schema compatibility is unverified; failure returns review status. Never put keys in frontend variables. Do not send real invoices without permission. Document text is treated as untrusted input, and the model cannot make payment decisions.
+### Why this design
 
-### OCR
-PyMuPDF calls local Tesseract OCR at 200 DPI when a page has fewer than 40 text characters. `setup_ocr.py` downloads and SHA-256 verifies the official free English language model into `backend/tessdata`; no document is uploaded. This model is installed and real scan extraction has been tested on this machine. PyMuPDF's bundled OCR engine did not require a separate Tesseract executable. Set `TESSDATA_PREFIX` to override the data directory. OCR output always requires human verification. Mixed text/image pages may escape the heuristic; this needs improvement.
+React and TypeScript provide the upload and review screen. Python with FastAPI handles document processing and validation, while PyMuPDF reads PDFs and provides the OCR path. SQLite keeps upload history without requiring a separate database service. Money calculations use Decimal so the checks do not depend on floating-point approximations.
 
-The supplied application payment receipt is now recognized separately from supplier invoices. Its amount, payment status, transaction ID/date and reference can be shown, but currency remains unknown and invoice checks remain blocked. Recognition supports this specific table-header ordering, not arbitrary receipts. Missing or shifted values are left blank. The personal document is not bundled in the repository. Supplier invoice extraction still uses the limited demo layout; OCR support does not establish general invoice-layout understanding.
+This keeps the prototype small enough to run locally and makes the decision rules easy to inspect. A configurable AI adapter is available, but the default currently uses a limited label-based parser. Supporting varied invoice layouts through a verified model is still an important gap.
 
-## How I checked it works
-```powershell
-cd backend
-..\.venv\Scripts\python.exe -m pytest -q
-..\.venv\Scripts\python.exe make_samples.py
-..\.venv\Scripts\python.exe verify_samples.py
-cd ..\frontend
-npm run build
-```
-`pytest` exercises actual PDFs through FastAPI; the build checks TypeScript and bundles React. See [VERIFICATION.md](VERIFICATION.md) and `verification/` for actual output, limitations and invoice-by-invoice results. Dependency versions used are locked in `backend/requirements.lock.txt` and `frontend/package-lock.json`.
+## Running it locally
 
-## How I used AI tools
-Codex inspected the brief screenshots, scaffolded the implementation, wrote synthetic fixtures/tests/documentation, and ran checks. The author must review and understand every submitted line. Runtime AI inference has not been exercised. Test outputs are reported from execution, not invented.
+The project needs Python 3.11 or later and Node.js 22 or later. The [setup guide](SETUP.md) contains the installation commands, local OCR setup, server startup instructions and optional AI configuration.
 
-## Known limits / what I'd do next with more time
-No authentication, payment-system integration, editable corrections, vendor master matching, source bounding boxes, fuzzy duplicate detection, malware scanning, production resource isolation, retention controls or deployment. SQLite stores extracted invoice data and source text locally; original PDFs are not retained by the service. All uploads, including unsuccessful extraction, are retained as review history and can trigger byte-duplicate warnings. API performs synchronous extraction inside a request: suitable only for a single-user local prototype. Before hosting, move processing to bounded workers, enforce request-body limits ahead of multipart parsing, add access control and data lifecycle rules. Numeric validation is a consistency check, not verification that extraction matches the document or that the vendor is legitimate. Synthetic label-based fixtures do not establish accuracy on real invoices.
+Once it is running, open [the local app](http://127.0.0.1:5173/) and upload an invoice from the [sample folder](samples). Start with `01-clean.pdf`, then upload the same file again to see the duplicate warning. The upload limit is 10 MB and 20 pages.
 
-## Demo
-Pending after phase 1 user review: live link or 3–5 minute screen recording. No deployment, remote GitHub repository, external paid services, or customer messages were created. Next phase should establish a permitted AI/OCR configuration, verify messy real-world layouts, improve source review, then capture an honest demo. Stop here for user review before expanding scope.
+The default setup does not require an AI API key. It reads documents locally, but its invoice-layout coverage is limited. Configuring an external AI provider would send extracted text to that provider, so that decision needs to follow the council's data-handling requirements.
+
+## How it has been checked
+
+The latest automated run passed **17 tests**, and the frontend production build passed. The tests cover valid invoices, inconsistent totals, incorrect line amounts, missing fields, duplicate uploads, invalid files, Decimal rounding and local OCR. The AI adapter tests use mocked responses; they do not establish real-model extraction accuracy.
+
+Seven synthetic invoices were processed through the API, including irregular spacing, missing information, a scan and a duplicate. A browser check also confirmed that a clean upload showed its fields and a repeated upload produced a duplicate warning. Later OCR testing confirmed that a rasterized invoice could be read while still being flagged for human verification.
+
+Testing exposed problems worth keeping in the record: a database connection stayed open on Windows, and OCR confused “Item” with “ltem” and split a line across two rows. Those cases were corrected and covered by tests. The [verification log](VERIFICATION.md) and [OCR update](verification/OCR-UPDATE.md) contain the results and failed attempts.
+
+Six additional fixtures with varied layouts are prepared for model testing. They have not yet been verified with real AI extraction. All supplied invoice fixtures are fictional; they are useful for repeatable checks, but they do not prove accuracy on the council's invoices.
+
+## How AI tools were used
+
+Codex helped interpret the brief, write the implementation, create fictional test invoices, add tests, investigate failures and draft the documentation. The reported test results come from executed checks.
+
+AI assistance in building the tool is separate from AI extraction inside the tool. The latter still needs a real-model verification run. Responsibility for understanding and reviewing the submitted code remains with the applicant.
+
+## Known limits and next steps
+
+The biggest remaining task is reliable extraction across varied invoice layouts. The next step is to connect a permitted model, compare every extracted field with the original documents, and record failures as carefully as successes. Poor scans, mixed text-and-image pages and unfamiliar layouts can still fail.
+
+Duplicate checks also need more context. Supplier names can vary, invoice numbers can be reused, and upload history is not payment history. Access to a supplier register and the council's payment records would make these checks more useful.
+
+This is a single-user local prototype. It has no sign-in, correction workflow, payment integration or production data-retention controls. Extracted fields and source text are stored locally; original PDFs are not retained by the backend. Before hosting it for real users, access control, processing limits and document retention would need attention.
+
+## Demo and submission status
+
+The code is available in this public repository. A live deployment or a short screen recording is still outstanding, along with real-model extraction verification. No paid AI service or public deployment has been used.
+
+The [submission checklist](SUBMISSION-CHECKLIST.md) tracks the remaining work. The prototype should not be presented as a finished solution until those gaps are addressed.
